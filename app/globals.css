@@ -1,0 +1,72 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #000000;
+  --muted: #808080;
+}
+
+.dark {
+  --background: #1C1C1E;
+  --foreground: #ffffff;
+  --muted: #a8a8a8;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: 'JetBrains Mono', monospace;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+@layer base {
+  a {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: color 0.2s ease;
+  }
+
+  a:hover {
+    color: #FF8C32;
+    opacity: 1;
+  }
+}
+
+::selection {
+  background-color: transparent;
+  color: #FF8C32;
+}
+
+::-moz-selection {
+  background-color: transparent;
+  color: #FF8C32;
+}
+
+/* View Transitions for theme toggle */
+::view-transition-old(root) {
+  animation: none;
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  animation: circle-expand 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 9999;
+}
+
+@keyframes circle-expand {
+  from {
+    clip-path: circle(0px at var(--toggle-x, 50%) var(--toggle-y, 50%));
+  }
+
+  to {
+    clip-path: circle(var(--toggle-radius, 150%) at var(--toggle-x, 50%) var(--toggle-y, 50%));
+  }
+}
